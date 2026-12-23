@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dustbound</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+<div id="load"><div id="shade"></div><div id="card"><div id="pname"></div><div id="pclass"></div><div>Top speed <b id="pspeed"></b></div><div class="bar"><i id="bspeed"></i></div><div>Power</div><div class="bar"><i id="bpower"></i></div><div>Size</div><div class="bar"><i id="bsize"></i></div></div><h2>Trucks · Bikes · Quads · Side-by-sides</h2><h1>Dustbound</h1><div id="lineup"></div><div id="tip"></div><div id="track"><div id="fill"></div></div><button id="go">PRESS TO START</button></div>
+<canvas id="c"></canvas>
+<canvas id="gauge" width="380" height="300"></canvas><button id="menubtn">☰ Menu (Esc)</button><div id="chip"></div>
+<div id="menu"><div id="box"><div id="tabs"><button id="resume">▶ Resume</button><button data-t="tv">Vehicles</button><button data-t="tm">Maps</button><button data-t="tc">Controls</button><button data-t="tr">Radio</button><button data-t="ts">Settings</button><button data-t="tl">Licences</button></div>
+<div class="tab" id="tv" hidden><p id="vinfo"></p><div id="vlist" class="row"></div><div class="row"><label>Paint <input type="color" id="cp"></label><label>Trim <input type="color" id="ca"></label><label>Rims <input type="color" id="cr"></label><button id="stock">Stock paint</button></div><p>Drag the empty space to spin it yourself. Trim is the Trophy Truck’s accent and the rider’s shirt.</p></div>
+<div class="tab" id="tm" hidden><div class="row"><button class="on">Ironhide MX Park</button></div><p>More maps coming.</p></div>
+<div class="tab" id="tc" hidden><p><b>Controller:</b> left stick steers the machine · right stick moves the rider · RT throttle · LT brake · LB clutch · RB trick · A handbrake · B reset · Y camera · Start menu</p><p><b>Map:</b> M or Tab (View button on a controller) · B turns the radio on and off</p><p><b>In menus:</b> D-pad or left stick moves · A selects (on a colour, A changes it) · B or Start closes</p>
+<p><b>Keyboard:</b> A/D steer · arrows move the rider · W throttle · S brake · Shift clutch · F trick · Space handbrake · R reset · C camera · V first person</p>
+<p><b>Preload:</b> rider down, then flick up at the lip. <b>Clutch:</b> tap or hold and release on the gas; too often overheats it.</p>
+<p><b>Corners:</b> lean the rider into the turn for more grip. <b>Wheelie:</b> hold rider back on the gas.</p>
+<p><b>Air:</b> left stick turns · rider up/down pitches · rider sideways whips and rolls. <b>Scrub:</b> lean sideways at take-off. <b>Tricks:</b> hold RB or F with rider up, down or sideways, and let go before you land.</p></div>
+<div class="tab" id="tr" hidden><div id="lcd"><span id="freq"></span> MHz FM<div id="sname"></div><div id="sstat"></div></div><input id="dial" type="range" min="88" max="108" step="0.1">
+<div class="row"><button id="power"></button><button id="prev">◀ Prev</button><button id="next">Next ▶</button><span>VOL <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6"></span></div><div id="presets"></div></div>
+<div class="tab" id="ts" hidden><div class="row"><button id="blur">Speed blur: on</button><button id="units">Speed units: KM/H</button><button id="engine">Engine and tyre sound: on</button></div></div>
+<div class="tab" id="tl" hidden><p>“Toyota Tacoma Baja Truck” by <a href="https://sketchfab.com/3d-models/toyota-tacoma-baja-truck-b8c81d167d1143e9a7231a5998c1f309" target="_blank">DRIVER-FIRE</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Changed: mesh simplified, wheels separated, deforms in crashes.</p>
+<p>“Realistic Trees Collection” by <a href="https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad" target="_blank">Jungle Jim</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Changed: simplified and recoloured.</p>
+<p>“<a href="https://sketchfab.com/3d-models/trophy-truck-f7330976b5684a66b08bb1298b0b83b0" target="_blank">Trophy Truck</a>” by <a href="https://sketchfab.com/DR1KING100K" target="_blank">DR1KING100K</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Changed: simplified, textures flattened to colours, wheels separated.</p><p>“Dirtbike Helmet” by moto man 135, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Biker Honda 125MTX” by TG13730, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“2022 Yamaha YZ450F” by Res1n, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Honda CRF 250” by moto man 135, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Yamaha DT 125 (repainted)” by e-restrepo1114, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Suzuki Quadzilla 500” by moto man 135, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Yamaha Grizzly” by AGRO-3D, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Suzuki Jimny Pickup and SUV” by Nieve5677, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Alpinestars Tech 3 Boot” by johnnokomis, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Bike MX Rider” by Dakta.Grower.Nzl, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Cyber Truck” by kking88gb, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>The models above were simplified, recoloured and split into parts. The rider was cut out of “Bike MX Rider” and dressed.</p><p>“Polaris RZR XP Turbo S 2018” by geyges, Sketchfab Standard licence. Check it allows your use before sharing this game.</p><p>Brand names belong to their owners. No brand endorses this game.</p><p>“Toyota GR Yaris Rally WRC” by vecarz, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p><p>“Evo Rally Car” by Mateusz Woliński, <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>: non-commercial use only.</p><p>Both were recoloured and had their wheels separated.</p><p>Anton font: SIL Open Font License.</p><p>Radio: live streams owned by their broadcasters (MediaWorks, NZME, RNZ, SomaFM, World FM, 95bFM). They are not licensed as part of this game; get permission before releasing it.</p>
+<p>Toyota and Tacoma are trademarks of Toyota. This game is not affiliated with or endorsed by Toyota.</p></div></div></div>
+<div id="hud"><div style="position:static" id="spd"></div><div style="position:static" id="info"></div></div>
+
+<div id="map"><canvas id="compass" width="220" height="22"></canvas><canvas id="mini" width="220" height="220"></canvas></div>
+<div id="fullmap"><canvas id="full" width="900" height="900"></canvas><div style="position:static;font-size:13px">Click to place or clear a waypoint · Controller: left stick moves, A places, B closes</div><button id="closemap">Close map (M)</button></div><script src="_list-start.js"></script>
+<script src="tacoma.js"></script>
+<script src="trees.js"></script>
+<script src="trophy-truck.js"></script>
+<script src="cybertruck.js"></script>
+<script src="rider.js"></script>
+<script src="jimny-suv.js"></script>
+<script src="jimny-pickup.js"></script>
+<script src="polaris-rzr.js"></script>
+<script src="quadzilla.js"></script>
+<script src="grizzly.js"></script>
+<script src="yz450f.js"></script>
+<script src="crf250.js"></script>
+<script src="dt125.js"></script>
+<script src="mtx125.js"></script>
+<script src="gr-yaris.js"></script>
+<script src="lancer-evo.js"></script>
+<script src="renderer.js"></script>
+<script src="ironhide-layout.js"></script>
+<script src="world-build.js"></script>
+<script src="race-and-minimap.js"></script>
+<script src="physics.js"></script>
+<script src="controls.js"></script>
+<script src="garage.js"></script>
+<script src="sound.js"></script>
+<script src="hud-and-menus.js"></script>
+<script src="showroom-and-loop.js"></script>
+<script src="start.js"></script>
+
+</body></html>
